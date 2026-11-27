@@ -1,5 +1,5 @@
 // 🔗 BACKEND URL (YOUR LIVE RENDER URL)
-const backendUrl = "https://my-ai-project-1-0hu7.onrender.com";
+const backendUrl = "https://my-ai-project-api.onrender.com";
 
 // 🔑 Load API Key
 let API_KEY = localStorage.getItem("api_key");
