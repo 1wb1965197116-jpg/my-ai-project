@@ -14,6 +14,7 @@ async function signup() {
     });
 
     const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || data.error || "Signup failed.");
 
     if (data.api_key) {
       API_KEY = data.api_key;
@@ -59,8 +60,8 @@ async function sendRequest(textInput = null) {
 
     const data = await res.json();
 
-    if (data.error) {
-      throw new Error(data.error);
+    if (!res.ok || data.error || data.detail) {
+      throw new Error(data.detail || data.error || "AI request failed.");
     }
 
     document.getElementById("output").textContent =
